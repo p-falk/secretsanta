@@ -226,11 +226,11 @@
     <p class="subtitle">Ölglasen är dina. Men vem får ölen?</p>
 
     <section class="intro" id="intro">
-      <h2>Kunskap mot öl</h2>
+      <h2>Byt dina kunskaper om öl - mot öl</h2>
       <ul>
         <li>Du börjar med sex öl.</li>
         <li>Varje rätt svar ger 1 öl till dig.</li>
-        <li>Varje fel svar gör att en öl måste bjudas bort til någon av jordens avskum.</li>
+        <li>Varje fel svar gör att en öl måste bjudas bort till någon av jordens avskum.</li>
         <li>När alla frågor är klara får du se vilka du får dricka själv och vilka du måste avvara.</li>
       </ul>
       <button class="button" id="startButton">Starta quizet</button>
@@ -380,7 +380,7 @@
       }
 
       bottleLabel.textContent =
-        `Öl utdelad: ${lostBottles} av ${questions.length}`;
+        `Dina öl: ${lostBottles} av ${questions.length}`;
     }
 
     function showQuestion() {
@@ -496,7 +496,7 @@
           Du fick <strong>${correctAnswers} av ${questions.length} öl-poäng</strong>.<br>
           ${message}
         </p>
-        <h3>Följande avskum måste du bjuda på öl:</h3>
+        <h3>Följande av jordens avskum måste du bjuda på öl:</h3>
         <ul>${recipientSummary}</ul>
         <p>Och du får dricka <strong>${correctAnswers} öl själv</strong>.</p>
         <button class="button" id="restartButton">Spela igen</button>
