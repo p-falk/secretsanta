@@ -1,0 +1,415 @@
+Spara koden som **`index.html`**. Den innehåller tio 1 X 2-frågor och visar information om rätt svar efter varje gissning. Publicera filen i ett GitHub-repo och aktivera GitHub Pages i repo-inställningarna.
+
+```html
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ölquiz – 1 X 2</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --gold: #f2b544;
+      --dark: #211a12;
+      --cream: #fffaf0;
+      --green: #26734d;
+      --red: #a83232;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #25190e, #5b3717);
+      color: var(--dark);
+      font-family: system-ui, sans-serif;
+    }
+
+    .quiz {
+      width: min(100%, 680px);
+      padding: clamp(24px, 6vw, 48px);
+      background: var(--cream);
+      border-radius: 20px;
+      box-shadow: 0 18px 55px #0005;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 7vw, 3rem);
+    }
+
+    .subtitle { margin: 0 0 28px; color: #665b4d; }
+
+    .progress {
+      margin-bottom: 12px;
+      color: #665b4d;
+      font-size: 0.95rem;
+    }
+
+    .bar {
+      height: 8px;
+      margin-bottom: 28px;
+      overflow: hidden;
+      background: #e8dfd0;
+      border-radius: 99px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      background: var(--gold);
+      transition: width 0.25s ease;
+    }
+
+    .question {
+      margin: 0 0 22px;
+      font-size: clamp(1.25rem, 4vw, 1.65rem);
+      line-height: 1.35;
+    }
+
+    .answers {
+      display: grid;
+      gap: 12px;
+    }
+
+    .answer {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      width: 100%;
+      padding: 16px;
+      text-align: left;
+      font: inherit;
+      color: var(--dark);
+      background: white;
+      border: 2px solid #e4dac9;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .answer:hover:not(:disabled) {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .answer:disabled { cursor: default; }
+
+    .choice {
+      display: grid;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      background: #f5ead6;
+      border-radius: 50%;
+      font-weight: 800;
+    }
+
+    .answer.correct {
+      border-color: var(--green);
+      background: #eff8f1;
+    }
+
+    .answer.wrong {
+      border-color: var(--red);
+      background: #fff2f0;
+    }
+
+    .feedback {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 12px;
+      line-height: 1.55;
+    }
+
+    .feedback.good { background: #eff8f1; }
+    .feedback.bad { background: #fff2f0; }
+
+    .feedback strong { display: block; margin-bottom: 4px; }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .score { color: #665b4d; }
+
+    .next {
+      padding: 12px 20px;
+      color: #1e160d;
+      background: var(--gold);
+      border: 0;
+      border-radius: 10px;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .next:hover { background: #e8a82d; }
+    .next[hidden] { display: none; }
+
+    .result { text-align: center; }
+    .result p { font-size: 1.15rem; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main class="quiz">
+    <h1>🍺 Ölquiz</h1>
+    <p class="subtitle">Testa dina ölk kunskaper med 1 X 2!</p>
+
+    <div id="game">
+      <div class="progress" id="progress" aria-live="polite"></div>
+      <div class="bar" aria-hidden="true">
+        <div class="bar-fill" id="barFill"></div>
+      </div>
+
+      <h2 class="question" id="question"></h2>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback" role="status" hidden></div>
+
+      <div class="controls">
+        <span class="score" id="score"></span>
+        <button class="next" id="nextButton" hidden>Nästa fråga →</button>
+      </div>
+    </div>
+
+    <div class="result" id="result" hidden></div>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        question: "Hur hög alkoholhalt har Snake Venom, som anses vara världens starkaste öl?",
+        options: {
+          "1": "67,5 volymprocent",
+          "X": "57,5 volymprocent",
+          "2": "75,6 volymprocent"
+        },
+        correct: "1",
+        info: "Snake Venom har en alkoholhalt på 67,5 volymprocent. Den är så stark att den till och med säljs med en särskild varning."
+      },
+      {
+        question: "Var ligger Sean’s Bar, världens äldsta pub?",
+        options: {
+          "1": "Dublin i Irland",
+          "X": "Athlone i Irland",
+          "2": "Edinburgh i Skottland"
+        },
+        correct: "X",
+        info: "Sean’s Bar ligger i Athlone på Irland. Puben har funnits i över 1 100 år och serverar fortfarande öl."
+      },
+      {
+        question: "Ungefär hur länge sedan finns det belägg för öltillverkning i Mesopotamien?",
+        options: {
+          "1": "Cirka 1 000 år",
+          "X": "Cirka 3 000 år",
+          "2": "Cirka 5 000 år"
+        },
+        correct: "2",
+        info: "Arkeologiska belägg för öltillverkning i Mesopotamien dateras till omkring 5 000 år tillbaka i tiden."
+      },
+      {
+        question: "Vilket land dricker mest öl per person enligt uppgifterna i quizet?",
+        options: {
+          "1": "Tyskland",
+          "X": "Tjeckien",
+          "2": "Irland"
+        },
+        correct: "X",
+        info: "Tjeckien tar förstaplatsen, med över 140 liter öl per person och år."
+      },
+      {
+        question: "Vilket bryggeri räknas som världens äldsta som fortfarande är i drift?",
+        options: {
+          "1": "Weihenstephan i Tyskland",
+          "X": "Guinness i Irland",
+          "2": "Heineken i Nederländerna"
+        },
+        correct: "1",
+        info: "Weihenstephan-bryggeriet i Bayern grundades år 1040 och räknas som världens äldsta bryggeri i fortsatt drift."
+      },
+      {
+        question: "Ungefär när började humle användas i öl för smak och hållbarhet?",
+        options: {
+          "1": "På 400-talet",
+          "X": "På 800-talet",
+          "2": "På 1400-talet"
+        },
+        correct: "X",
+        info: "Humle började användas omkring 800-talet. Den bidrar med beska, balanserar maltens sötma och hjälper till att bevara ölet."
+      },
+      {
+        question: "Hur kunde öl användas i vissa historiska samhällen?",
+        options: {
+          "1": "Som betalning eller ölranson",
+          "X": "Bara som medicin",
+          "2": "Som bränsle till lampor"
+        },
+        correct: "1",
+        info: "Det finns historiska belägg för att arbetare fick ölransoner och att öl användes som bytesvara. Romerska soldater kunde också få en daglig ranson."
+      },
+      {
+        question: "Vad betyder cenosillicafobi?",
+        options: {
+          "1": "Rädsla för att brygga öl",
+          "X": "Rädsla för ett tomt ölglas",
+          "2": "Rädsla för skum"
+        },
+        correct: "X",
+        info: "Cenosillicafobi är ett namn på rädslan för ett tomt ölglas."
+      },
+      {
+        question: "Vad bryggde Barack Obama i Vita huset år 2011?",
+        options: {
+          "1": "White House Honey Ale",
+          "X": "White House Dark Lager",
+          "2": "White House Apple Cider"
+        },
+        correct: "1",
+        info: "År 2011 bryggdes White House Honey Ale i Vita huset. Den serverades vid fester och evenemang under Obamas presidenttid."
+      },
+      {
+        question: "Vad hjälper ölets proteiner till med?",
+        options: {
+          "1": "Att göra ölet sötare",
+          "X": "Att få ölet att jäsa snabbare",
+          "2": "Att skummet håller sig kvar längre"
+        },
+        correct: "2",
+        info: "Proteiner i ölet, särskilt från sädesslag som vete, hjälper skummet att hålla sig kvar längre."
+      }
+    ];
+
+    let currentQuestion = 0;
+    let correctAnswers = 0;
+
+    const progress = document.getElementById("progress");
+    const barFill = document.getElementById("barFill");
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const feedbackEl = document.getElementById("feedback");
+    const scoreEl = document.getElementById("score");
+    const nextButton = document.getElementById("nextButton");
+    const gameEl = document.getElementById("game");
+    const resultEl = document.getElementById("result");
+
+    function showQuestion() {
+      const item = questions[currentQuestion];
+
+      progress.textContent = `Fråga ${currentQuestion + 1} av ${questions.length}`;
+      barFill.style.width = `${(currentQuestion / questions.length) * 100}%`;
+      questionEl.textContent = item.question;
+      answersEl.replaceChildren();
+      feedbackEl.hidden = true;
+      feedbackEl.className = "feedback";
+      nextButton.hidden = true;
+      scoreEl.textContent = `Rätt: ${correctAnswers}`;
+
+      for (const label of ["1", "X", "2"]) {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.type = "button";
+        button.dataset.answer = label;
+
+        const choice = document.createElement("span");
+        choice.className = "choice";
+        choice.textContent = label;
+
+        const text = document.createElement("span");
+        text.textContent = item.options[label];
+
+        button.append(choice, text);
+        button.addEventListener("click", () => chooseAnswer(label));
+        answersEl.append(button);
+      }
+    }
+
+    function chooseAnswer(answer) {
+      const item = questions[currentQuestion];
+      const isCorrect = answer === item.correct;
+
+      if (isCorrect) correctAnswers++;
+
+      for (const button of answersEl.querySelectorAll("button")) {
+        button.disabled = true;
+
+        if (button.dataset.answer === item.correct) {
+          button.classList.add("correct");
+        } else if (button.dataset.answer === answer) {
+          button.classList.add("wrong");
+        }
+      }
+
+      feedbackEl.hidden = false;
+      feedbackEl.classList.add(isCorrect ? "good" : "bad");
+
+      const heading = document.createElement("strong");
+      heading.textContent = isCorrect
+        ? "Rätt svar!"
+        : `Inte riktigt. Rätt svar är ${item.correct}.`;
+
+      const explanation = document.createElement("span");
+      explanation.textContent = item.info;
+
+      feedbackEl.replaceChildren(heading, explanation);
+      scoreEl.textContent = `Rätt: ${correctAnswers}`;
+      nextButton.textContent =
+        currentQuestion === questions.length - 1 ? "Visa resultat" : "Nästa fråga →";
+      nextButton.hidden = false;
+      nextButton.focus();
+    }
+
+    function showResult() {
+      gameEl.hidden = true;
+      resultEl.hidden = false;
+      barFill.style.width = "100%";
+
+      let message;
+      if (correctAnswers === questions.length) {
+        message = "Imponerande – full pott!";
+      } else if (correctAnswers >= 7) {
+        message = "Snyggt jobbat, du kan en hel del om öl!";
+      } else if (correctAnswers >= 4) {
+        message = "Bra kämpat! Nu har du lärt dig några nya fakta.";
+      } else {
+        message = "Dags att fylla på med fler ölkunniga fakta!";
+      }
+
+      resultEl.innerHTML = `
+        <h2>Quizet är klart! 🍻</h2>
+        <p>Du fick <strong>${correctAnswers} av ${questions.length}</strong> rätt.<br>${message}</p>
+        <button class="next" id="restartButton">Spela igen</button>
+      `;
+
+      document.getElementById("restartButton").addEventListener("click", () => {
+        currentQuestion = 0;
+        correctAnswers = 0;
+        gameEl.hidden = false;
+        resultEl.hidden = true;
+        showQuestion();
+      });
+    }
+
+    nextButton.addEventListener("click", () => {
+      currentQuestion++;
+      if (currentQuestion >= questions.length) {
+        showResult();
+      } else {
+        showQuestion();
+      }
+    });
+
+    showQuestion();
+  </script>
+</body>
+</html>
+```
