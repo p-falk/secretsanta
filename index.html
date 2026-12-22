@@ -1,4 +1,4 @@
-Spara koden som **`index.html`**. Den innehåller tio 1 X 2-frågor och visar information om rätt svar efter varje gissning. Publicera filen i ett GitHub-repo och aktivera GitHub Pages i repo-inställningarna.
+Här är en komplett uppdaterad `index.html`. Quizet börjar med en introsida. Det finns **en ölflaska per fråga**, och varje fel svar gör att en flaska stryks över.
 
 ```html
 <!DOCTYPE html>
@@ -43,7 +43,21 @@ Spara koden som **`index.html`**. Den innehåller tio 1 X 2-frågor och visar in
       font-size: clamp(2rem, 7vw, 3rem);
     }
 
-    .subtitle { margin: 0 0 28px; color: #665b4d; }
+    h2 { line-height: 1.35; }
+
+    .subtitle {
+      margin: 0 0 28px;
+      color: #665b4d;
+    }
+
+    .intro p {
+      line-height: 1.65;
+    }
+
+    .intro ul {
+      padding-left: 22px;
+      line-height: 1.8;
+    }
 
     .progress {
       margin-bottom: 12px;
@@ -53,7 +67,7 @@ Spara koden som **`index.html`**. Den innehåller tio 1 X 2-frågor och visar in
 
     .bar {
       height: 8px;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
       overflow: hidden;
       background: #e8dfd0;
       border-radius: 99px;
@@ -66,10 +80,60 @@ Spara koden som **`index.html`**. Den innehåller tio 1 X 2-frågor och visar in
       transition: width 0.25s ease;
     }
 
+    .bottle-area {
+      margin-bottom: 24px;
+      padding: 14px;
+      background: #f5efe4;
+      border-radius: 12px;
+    }
+
+    .bottle-label {
+      margin: 0 0 10px;
+      color: #665b4d;
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    .bottles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .bottle {
+      position: relative;
+      width: 28px;
+      height: 42px;
+      transition: opacity 0.2s;
+    }
+
+    .bottle svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .bottle.lost {
+      opacity: 0.35;
+      filter: grayscale(1);
+    }
+
+    .bottle.lost::after {
+      position: absolute;
+      top: 50%;
+      left: -4px;
+      width: 36px;
+      height: 4px;
+      content: "";
+      background: var(--red);
+      border-radius: 4px;
+      transform: rotate(-42deg);
+      box-shadow: 0 1px 1px #fff;
+    }
+
     .question {
       margin: 0 0 22px;
       font-size: clamp(1.25rem, 4vw, 1.65rem);
-      line-height: 1.35;
     }
 
     .answers {
@@ -130,7 +194,6 @@ Spara koden som **`index.html`**. Den innehåller tio 1 X 2-frågor och visar in
 
     .feedback.good { background: #eff8f1; }
     .feedback.bad { background: #fff2f0; }
-
     .feedback strong { display: block; margin-bottom: 4px; }
 
     .controls {
@@ -143,7 +206,7 @@ Spara koden som **`index.html`**. Den innehåller tio 1 X 2-frågor och visar in
 
     .score { color: #665b4d; }
 
-    .next {
+    .button {
       padding: 12px 20px;
       color: #1e160d;
       background: var(--gold);
@@ -154,22 +217,42 @@ Spara koden som **`index.html`**. Den innehåller tio 1 X 2-frågor och visar in
       cursor: pointer;
     }
 
-    .next:hover { background: #e8a82d; }
-    .next[hidden] { display: none; }
+    .button:hover { background: #e8a82d; }
 
     .result { text-align: center; }
     .result p { font-size: 1.15rem; line-height: 1.6; }
+
+    [hidden] { display: none !important; }
   </style>
 </head>
 <body>
   <main class="quiz">
     <h1>🍺 Ölquiz</h1>
-    <p class="subtitle">Testa dina ölk kunskaper med 1 X 2!</p>
+    <p class="subtitle">Testa dina ölkuns­kaper med 1 X 2!</p>
 
-    <div id="game">
+    <section class="intro" id="intro">
+      <h2>Så går quizet till</h2>
+      <p>
+        Svara på tio frågor om öl genom att välja 1, X eller 2.
+        Efter varje svar får du veta om du hade rätt och läsa mer om ämnet.
+      </p>
+      <ul>
+        <li>Du börjar med tio ölflaskor.</li>
+        <li>Varje fel svar gör att en flaska stryks över.</li>
+        <li>När alla frågor är klara får du se ditt resultat.</li>
+      </ul>
+      <button class="button" id="startButton">Starta quizet</button>
+    </section>
+
+    <section id="game" hidden>
       <div class="progress" id="progress" aria-live="polite"></div>
       <div class="bar" aria-hidden="true">
         <div class="bar-fill" id="barFill"></div>
+      </div>
+
+      <div class="bottle-area">
+        <p class="bottle-label" id="bottleLabel">Flaskor kvar: 10 av 10</p>
+        <div class="bottles" id="bottles" aria-label="Ölflaskor"></div>
       </div>
 
       <h2 class="question" id="question"></h2>
@@ -178,11 +261,11 @@ Spara koden som **`index.html`**. Den innehåller tio 1 X 2-frågor och visar in
 
       <div class="controls">
         <span class="score" id="score"></span>
-        <button class="next" id="nextButton" hidden>Nästa fråga →</button>
+        <button class="button" id="nextButton" hidden>Nästa fråga →</button>
       </div>
-    </div>
+    </section>
 
-    <div class="result" id="result" hidden></div>
+    <section class="result" id="result" hidden></section>
   </main>
 
   <script>
@@ -291,28 +374,65 @@ Spara koden som **`index.html`**. Den innehåller tio 1 X 2-frågor och visar in
 
     let currentQuestion = 0;
     let correctAnswers = 0;
+    let lostBottles = 0;
 
-    const progress = document.getElementById("progress");
+    const introEl = document.getElementById("intro");
+    const gameEl = document.getElementById("game");
+    const resultEl = document.getElementById("result");
+    const progressEl = document.getElementById("progress");
     const barFill = document.getElementById("barFill");
+    const bottleLabel = document.getElementById("bottleLabel");
+    const bottlesEl = document.getElementById("bottles");
     const questionEl = document.getElementById("question");
     const answersEl = document.getElementById("answers");
     const feedbackEl = document.getElementById("feedback");
     const scoreEl = document.getElementById("score");
     const nextButton = document.getElementById("nextButton");
-    const gameEl = document.getElementById("game");
-    const resultEl = document.getElementById("result");
+
+    function renderBottles() {
+      bottlesEl.replaceChildren();
+
+      for (let i = 0; i < questions.length; i++) {
+        const bottle = document.createElement("span");
+        bottle.className = "bottle";
+        bottle.setAttribute(
+          "aria-label",
+          i < lostBottles ? "Ölflaska struken" : "Ölflaska kvar"
+        );
+
+        if (i < lostBottles) {
+          bottle.classList.add("lost");
+        }
+
+        bottle.innerHTML = `
+          <svg viewBox="0 0 28 42" aria-hidden="true">
+            <rect x="10" y="1" width="8" height="5" rx="1" fill="#6b431d"/>
+            <path d="M10 6h8v7l3 4v20a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3V17l3-4z"
+              fill="#c88624" stroke="#704719" stroke-width="1.5"/>
+            <rect x="8.5" y="23" width="11" height="9" rx="1" fill="#f8e6b7"/>
+          </svg>
+        `;
+
+        bottlesEl.appendChild(bottle);
+      }
+
+      bottleLabel.textContent =
+        `Flaskor kvar: ${questions.length - lostBottles} av ${questions.length}`;
+    }
 
     function showQuestion() {
       const item = questions[currentQuestion];
 
-      progress.textContent = `Fråga ${currentQuestion + 1} av ${questions.length}`;
-      barFill.style.width = `${(currentQuestion / questions.length) * 100}%`;
+      progressEl.textContent =
+        `Fråga ${currentQuestion + 1} av ${questions.length}`;
+      barFill.style.width =
+        `${(currentQuestion / questions.length) * 100}%`;
       questionEl.textContent = item.question;
       answersEl.replaceChildren();
       feedbackEl.hidden = true;
       feedbackEl.className = "feedback";
       nextButton.hidden = true;
-      scoreEl.textContent = `Rätt: ${correctAnswers}`;
+      scoreEl.textContent = `Rätt svar: ${correctAnswers}`;
 
       for (const label of ["1", "X", "2"]) {
         const button = document.createElement("button");
@@ -329,7 +449,7 @@ Spara koden som **`index.html`**. Den innehåller tio 1 X 2-frågor och visar in
 
         button.append(choice, text);
         button.addEventListener("click", () => chooseAnswer(label));
-        answersEl.append(button);
+        answersEl.appendChild(button);
       }
     }
 
@@ -337,7 +457,12 @@ Spara koden som **`index.html`**. Den innehåller tio 1 X 2-frågor och visar in
       const item = questions[currentQuestion];
       const isCorrect = answer === item.correct;
 
-      if (isCorrect) correctAnswers++;
+      if (isCorrect) {
+        correctAnswers++;
+      } else {
+        lostBottles++;
+        renderBottles();
+      }
 
       for (const button of answersEl.querySelectorAll("button")) {
         button.disabled = true;
@@ -355,15 +480,17 @@ Spara koden som **`index.html`**. Den innehåller tio 1 X 2-frågor och visar in
       const heading = document.createElement("strong");
       heading.textContent = isCorrect
         ? "Rätt svar!"
-        : `Inte riktigt. Rätt svar är ${item.correct}.`;
+        : `Fel svar – en ölflaska har strukits. Rätt svar är ${item.correct}.`;
 
       const explanation = document.createElement("span");
       explanation.textContent = item.info;
 
       feedbackEl.replaceChildren(heading, explanation);
-      scoreEl.textContent = `Rätt: ${correctAnswers}`;
+      scoreEl.textContent = `Rätt svar: ${correctAnswers}`;
       nextButton.textContent =
-        currentQuestion === questions.length - 1 ? "Visa resultat" : "Nästa fråga →";
+        currentQuestion === questions.length - 1
+          ? "Visa resultat"
+          : "Nästa fråga →";
       nextButton.hidden = false;
       nextButton.focus();
     }
@@ -386,21 +513,36 @@ Spara koden som **`index.html`**. Den innehåller tio 1 X 2-frågor och visar in
 
       resultEl.innerHTML = `
         <h2>Quizet är klart! 🍻</h2>
-        <p>Du fick <strong>${correctAnswers} av ${questions.length}</strong> rätt.<br>${message}</p>
-        <button class="next" id="restartButton">Spela igen</button>
+        <p>
+          Du fick <strong>${correctAnswers} av ${questions.length}</strong> rätt
+          och behöll <strong>${questions.length - lostBottles} flaskor</strong>.<br>
+          ${message}
+        </p>
+        <button class="button" id="restartButton">Spela igen</button>
       `;
 
-      document.getElementById("restartButton").addEventListener("click", () => {
-        currentQuestion = 0;
-        correctAnswers = 0;
-        gameEl.hidden = false;
-        resultEl.hidden = true;
-        showQuestion();
-      });
+      document.getElementById("restartButton").addEventListener("click", restart);
     }
+
+    function restart() {
+      currentQuestion = 0;
+      correctAnswers = 0;
+      lostBottles = 0;
+      resultEl.hidden = true;
+      introEl.hidden = false;
+      renderBottles();
+    }
+
+    document.getElementById("startButton").addEventListener("click", () => {
+      introEl.hidden = true;
+      gameEl.hidden = false;
+      renderBottles();
+      showQuestion();
+    });
 
     nextButton.addEventListener("click", () => {
       currentQuestion++;
+
       if (currentQuestion >= questions.length) {
         showResult();
       } else {
@@ -408,7 +550,7 @@ Spara koden som **`index.html`**. Den innehåller tio 1 X 2-frågor och visar in
       }
     });
 
-    showQuestion();
+    renderBottles();
   </script>
 </body>
 </html>
