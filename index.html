@@ -228,12 +228,12 @@
     <section class="intro" id="intro">
       <h2>Kunskap mot öl</h2>
       <p>
-        Svarar du rätt får behålla ölen i glasen. Men svarar du fel måste du bjuda bort dem till jordens avskum.
+        Svarar du rätt får du behålla ölen i glasen. Men svarar du fel måste du bjuda bort dem till jordens avskum.
       </p>
       <ul>
         <li>Du börjar med sex öl.</li>
         <li>Varje rätt svar ger 1 öl till dig.</li>
-        <li>Varje fel svar gör att en öl tillfaller ett riktigt rövhål.</li>
+        <li>Varje fel svar gör att en öl tillfaller nästa person på listan.</li>
         <li>När alla frågor är klara får du se vilka du får dricka själv och vilka du måste bjuda bort.</li>
       </ul>
       <button class="button" id="startButton">Starta quizet</button>
@@ -283,7 +283,7 @@
           "2": "Edinburgh i Skottland"
         },
         correct: "X",
-        info: "Sean’s Bar ligger i Athlone på Irland. Puben har funnits i över 1 100 år och är, enlivt Guinness rekordbok äldst i världen."
+        info: "Sean’s Bar ligger i Athlone på Irland. Puben har funnits i över 1 100 år och är enligt Guinness rekordbok äldst i världen."
       },
       {
         question: "Hur länge har människor ägnat sig åt öltillverkning?",
@@ -293,7 +293,7 @@
           "2": "Cirka 5 000 år"
         },
         correct: "2",
-        info: "Arkeologiska belägg för öltillverkning i de forna Mesopotamien dateras till omkring 3 000 år före Jesu födelse."
+        info: "Arkeologiska belägg för öltillverkning i forna Mesopotamien dateras till omkring 3 000 år före Jesu födelse."
       },
       {
         question: "Vilket land dricker mest öl per person enligt uppgifterna i quizet?",
@@ -303,7 +303,7 @@
           "2": "Irland"
         },
         correct: "X",
-        info: "Tjeckien tar förstaplatsen, med över 140 liter öl per person och år. Flest barer per capita finns dock i Slovakien"
+        info: "Tjeckien tar förstaplatsen, med över 140 liter öl per person och år. Flest barer per capita finns dock i Slovakien."
       },
       {
         question: "Vilket bryggeri räknas som världens äldsta som fortfarande är i drift?",
@@ -330,11 +330,13 @@
     const beerRecipients = [
       "Macke J",
       "Jon Moss",
-      "Petter",
+      "Elias",
       "Stefan",
       "E-flow",
       "Tobias Karlsson Larsson Florell"
     ];
+
+    const beerAssignments = [];
 
     let currentQuestion = 0;
     let correctAnswers = 0;
@@ -421,15 +423,17 @@
     function chooseAnswer(answer) {
       const item = questions[currentQuestion];
       const isCorrect = answer === item.correct;
-      let recipient = "";
-      let beerNumber = 0;
+      let beerAssignment = null;
 
       if (isCorrect) {
         correctAnswers++;
       } else {
-        beerNumber = lostBottles + 1;
-        recipient = beerRecipients[lostBottles];
-        lostBottles++;
+        const beerNumber = beerAssignments.length + 1;
+        const recipient = beerRecipients[beerNumber - 1];
+
+        beerAssignment = { beerNumber, recipient };
+        beerAssignments.push(beerAssignment);
+        lostBottles = beerAssignments.length;
         renderBottles();
       }
 
@@ -449,7 +453,7 @@
       const heading = document.createElement("strong");
       heading.textContent = isCorrect
         ? "Rätt svar – du får 1 poäng och 1 öl!"
-        : `Fel svar – öl nummer ${beerNumber} kommer att tillfalla det lilla rövhålet ${recipient}. Rätt svar är ${item.correct}.`;
+        : `Fel svar – öl nummer ${beerAssignment.beerNumber} tillfaller ${beerAssignment.recipient}. Rätt svar är ${item.correct}.`;
 
       const explanation = document.createElement("span");
       explanation.textContent = item.info;
@@ -478,13 +482,14 @@
       } else if (correctAnswers >= 2) {
         message = "Fan va synd! Nu måste du ju bjuda en massa ärthjärnor på öl.";
       } else {
-        message = "Dåligt...Du verkar ju ha supit huvudet av dig för länge sen!";
+        message = "Dåligt... Du verkar ju ha supit huvudet av dig för länge sen!";
       }
 
-      const recipientSummary = lostBottles > 0
-        ? beerRecipients
-            .slice(0, lostBottles)
-            .map((name, index) => `<li>Öl nummer ${index + 1}: ${name}</li>`)
+      const recipientSummary = beerAssignments.length > 0
+        ? beerAssignments
+            .map(({ beerNumber, recipient }) =>
+              `<li>Öl nummer ${beerNumber}: ${recipient}</li>`
+            )
             .join("")
         : "<li>Skönt, ingen ska bjudas på öl.</li>";
 
@@ -496,7 +501,7 @@
         </p>
         <h3>Följande avskum måste du bjuda på öl:</h3>
         <ul>${recipientSummary}</ul>
-        <p>Och så här många får du dricka själv: <strong>${correctAnswers} öl själv</strong>.</p>
+        <p>Och så här många får du dricka själv: <strong>${correctAnswers} öl</strong>.</p>
         <button class="button" id="restartButton">Spela igen</button>
       `;
 
@@ -507,6 +512,7 @@
       currentQuestion = 0;
       correctAnswers = 0;
       lostBottles = 0;
+      beerAssignments.length = 0;
       resultEl.hidden = true;
       introEl.hidden = false;
       renderBottles();
