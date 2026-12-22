@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -232,10 +233,10 @@
         Efter varje svar får du veta om du hade rätt och läsa mer om ämnet.
       </p>
       <ul>
-        <li>Du börjar med sex ölflaskor.</li>
-        <li>Varje rätt svar ger 1 poäng, högst 6 poäng totalt.</li>
-        <li>Varje fel svar gör att en flaska stryks över.</li>
-        <li>När alla frågor är klara får du se ditt resultat.</li>
+        <li>Du börjar med sex öl.</li>
+        <li>Varje rätt svar ger 1 poäng och 1 öl till dig.</li>
+        <li>Varje fel svar gör att en öl tillfaller nästa person på listan.</li>
+        <li>När alla frågor är klara får du se poängen och ölsammanställningen.</li>
       </ul>
       <button class="button" id="startButton">Starta quizet</button>
     </section>
@@ -247,7 +248,7 @@
       </div>
 
       <div class="bottle-area">
-        <p class="bottle-label" id="bottleLabel">Flaskor kvar: 6 av 6</p>
+        <p class="bottle-label" id="bottleLabel">Öl utdelad: 0 av 6</p>
         <div class="bottles" id="bottles" aria-label="Ölflaskor"></div>
       </div>
 
@@ -328,6 +329,15 @@
       }
     ];
 
+    const beerRecipients = [
+      "Macke J",
+      "Jon Moss",
+      "Elias",
+      "Stefan",
+      "E-flow",
+      "Tobias Karlsson Larsson Florell"
+    ];
+
     let currentQuestion = 0;
     let correctAnswers = 0;
     let lostBottles = 0;
@@ -353,7 +363,7 @@
         bottle.className = "bottle";
         bottle.setAttribute(
           "aria-label",
-          i < lostBottles ? "Ölflaska struken" : "Ölflaska kvar"
+          i < lostBottles ? "Öl utdelad" : "Öl kvar att dela ut"
         );
 
         if (i < lostBottles) {
@@ -373,7 +383,7 @@
       }
 
       bottleLabel.textContent =
-        `Flaskor kvar: ${questions.length - lostBottles} av ${questions.length}`;
+        `Öl utdelad: ${lostBottles} av ${questions.length}`;
     }
 
     function showQuestion() {
@@ -413,10 +423,14 @@
     function chooseAnswer(answer) {
       const item = questions[currentQuestion];
       const isCorrect = answer === item.correct;
+      let recipient = "";
+      let beerNumber = 0;
 
       if (isCorrect) {
         correctAnswers++;
       } else {
+        beerNumber = lostBottles + 1;
+        recipient = beerRecipients[lostBottles];
         lostBottles++;
         renderBottles();
       }
@@ -436,8 +450,8 @@
 
       const heading = document.createElement("strong");
       heading.textContent = isCorrect
-        ? "Rätt svar – du får 1 poäng!"
-        : `Fel svar – en ölflaska har strukits. Rätt svar är ${item.correct}.`;
+        ? "Rätt svar – du får 1 poäng och 1 öl!"
+        : `Fel svar – öl nummer ${beerNumber} kommer att tillfalla ${recipient}. Rätt svar är ${item.correct}.`;
 
       const explanation = document.createElement("span");
       explanation.textContent = item.info;
@@ -469,14 +483,22 @@
         message = "Dags att fylla på med fler ölkunniga fakta!";
       }
 
+      const recipientSummary = lostBottles > 0
+        ? beerRecipients
+            .slice(0, lostBottles)
+            .map((name, index) => `<li>Öl nummer ${index + 1}: ${name}</li>`)
+            .join("")
+        : "<li>Ingen ska bjudas på öl.</li>";
+
       resultEl.innerHTML = `
         <h2>Quizet är klart! 🍻</h2>
         <p>
-          Du fick <strong>${correctAnswers} av ${questions.length} poäng</strong>
-          och behöll <strong>${questions.length - lostBottles} flaskor</strong>.
-
+          Du fick <strong>${correctAnswers} av ${questions.length} poäng</strong>.<br>
           ${message}
         </p>
+        <h3>Öl att bjuda på</h3>
+        <ul>${recipientSummary}</ul>
+        <p>Du får dricka själv: <strong>${correctAnswers} öl</strong>.</p>
         <button class="button" id="restartButton">Spela igen</button>
       `;
 
@@ -513,3 +535,4 @@
   </script>
 </body>
 </html>
+```
