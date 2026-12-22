@@ -224,19 +224,19 @@
 <body>
   <main class="quiz">
     <h1>🍺 Ölquiz</h1>
-    <p class="subtitle">Testa dina ölkuns­kaper med 1 X 2!</p>
+    <p class="subtitle">Glasen är dina. Men vem för ölen?</p>
 
     <section class="intro" id="intro">
-      <h2>Så går quizet till</h2>
+      <h2>Kunskap mot öl</h2>
       <p>
         Svara på sex frågor om öl genom att välja 1, X eller 2.
-        Efter varje svar får du veta om du hade rätt och läsa mer om ämnet.
+        Efter varje svar får du behålla en öl. Men svarar du fel måste du bjuda bort dem till några av jordens avskum.
       </p>
       <ul>
         <li>Du börjar med sex öl.</li>
-        <li>Varje rätt svar ger 1 poäng och 1 öl till dig.</li>
-        <li>Varje fel svar gör att en öl tillfaller nästa person på listan.</li>
-        <li>När alla frågor är klara får du se poängen och ölsammanställningen.</li>
+        <li>Varje rätt svar ger 1 öl till dig.</li>
+        <li>Varje fel svar gör att en öl tillfaller ett riktigt rövhål.</li>
+        <li>När alla frågor är klara får du se vilka du får dricka själv och vilka du måste bjuda bort.</li>
       </ul>
       <button class="button" id="startButton">Starta quizet</button>
     </section>
@@ -332,7 +332,7 @@
     const beerRecipients = [
       "Macke J",
       "Jon Moss",
-      "Elias",
+      "Petter",
       "Stefan",
       "E-flow",
       "Tobias Karlsson Larsson Florell"
@@ -451,7 +451,7 @@
       const heading = document.createElement("strong");
       heading.textContent = isCorrect
         ? "Rätt svar – du får 1 poäng och 1 öl!"
-        : `Fel svar – öl nummer ${beerNumber} kommer att tillfalla ${recipient}. Rätt svar är ${item.correct}.`;
+        : `Fel svar – öl nummer ${beerNumber} kommer att tillfalla, det lilla rövhålet ${recipient}. Rätt svar är ${item.correct}.`;
 
       const explanation = document.createElement("span");
       explanation.textContent = item.info;
@@ -474,13 +474,13 @@
 
       let message;
       if (correctAnswers === questions.length) {
-        message = "Imponerande – full pott!";
+        message = "Imponerande – ett sexpack!";
       } else if (correctAnswers >= 4) {
-        message = "Snyggt jobbat, du kan en hel del om öl!";
+        message = "Snyggt jobbat, flest öl till dig, och bara nån enstaka droppe till pöbeln!";
       } else if (correctAnswers >= 2) {
-        message = "Bra kämpat! Nu har du lärt dig några nya fakta.";
+        message = "Fan va synd! Nu måste du ju bjuda en massa ärthjärnor på öl.";
       } else {
-        message = "Dags att fylla på med fler ölkunniga fakta!";
+        message = "Kanske lika bra att du får ge bort alla öl. Du verkar ju ha supit huvudet av dig för länge sen!";
       }
 
       const recipientSummary = lostBottles > 0
@@ -488,17 +488,17 @@
             .slice(0, lostBottles)
             .map((name, index) => `<li>Öl nummer ${index + 1}: ${name}</li>`)
             .join("")
-        : "<li>Ingen ska bjudas på öl.</li>";
+        : "<li>Skönt, ingen ska bjudas på öl.</li>";
 
       resultEl.innerHTML = `
-        <h2>Quizet är klart! 🍻</h2>
+        <h2>Quizet är klart!</h2>
         <p>
-          Du fick <strong>${correctAnswers} av ${questions.length} poäng</strong>.<br>
+          Du fick <strong>${correctAnswers} av ${questions.length} öl-poäng</strong>.<br>
           ${message}
         </p>
-        <h3>Öl att bjuda på</h3>
+        <h3>Följande avskum måste du bjuda på öl:</h3>
         <ul>${recipientSummary}</ul>
-        <p>Du får dricka själv: <strong>${correctAnswers} öl</strong>.</p>
+        <p>Och så här många får du dricka själv: <strong>${correctAnswers} öl själv</strong>.</p>
         <button class="button" id="restartButton">Spela igen</button>
       `;
 
