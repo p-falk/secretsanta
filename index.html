@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -222,13 +223,15 @@
 </head>
 <body>
   <main class="quiz">
-    <h1>God Jul Daniel!</h1>
-    <p class="subtitle">Och skål!</p>
+    <div id="welcomeHeader">
+      <h1>God Jul Daniel!</h1>
+      <p class="subtitle">Och skål!</p>
+    </div>
 
     <section class="intro" id="intro">
       <h2>Ölglasen är dina. Men vem får ölen?</h2>
       <ul>
-         <li>Nu följer ett quiz med sex stycken frågor.</li>
+        <li>Nu följer ett quiz med sex stycken frågor.</li>
         <li>Du börjar med sex stycken öl (ett s.k sexpack).</li>
         <li>För varje rätt svar får du behålla en öl.</li>
         <li>Men för varje fel svar måste en öl ges bort (troligvis någon av jordens värsta avskum)</li>
@@ -291,7 +294,7 @@
           "2": "Cirka 5 000 år"
         },
         correct: "2",
-        info: "Arkeologiska belägg för öltillverkning i forna Mesopotamien dateras till omkring 3 000 år före Jesu födelse. Vissa påstår dock att människans relation till öl är längre än det till bröd, då vissa forskare menar att Natufian-folket fermenterade sädeslag redan för 13 000 år sedan! "
+        info: "Arkeologiska belägg för öltillverkning i forna Mesopotamien dateras till omkring 3 000 år före Jesu födelse. Vissa påstår dock att människans relation till öl är längre än det till bröd, då vissa forskare menar att Natufian-folket fermenterade sädeslag redan för 13 000 år sedan!"
       },
       {
         question: "Vilket land dricker mest öl per person enligt uppgifterna i quizet?",
@@ -340,6 +343,7 @@
     let correctAnswers = 0;
     let lostBottles = 0;
 
+    const welcomeHeader = document.getElementById("welcomeHeader");
     const introEl = document.getElementById("intro");
     const gameEl = document.getElementById("game");
     const resultEl = document.getElementById("result");
@@ -474,13 +478,13 @@
 
       let message;
       if (correctAnswers === questions.length) {
-        message = "Imponerande – ett sexpack!";
+        message = "Imponerande – Du har ändå några hjärnceller kvar!";
       } else if (correctAnswers >= 4) {
         message = "Snyggt jobbat, flest öl till dig, och bara nån enstaka droppe till pöbeln!";
       } else if (correctAnswers >= 2) {
         message = "Fan va synd! Nu måste du ju bjuda en massa ärthjärnor på öl.";
       } else {
-        message = "Dåligt... Du verkar ju ha supit huvudet av dig för länge sen!";
+        message = "Dåligt... du verkar ju inte veta någonting om öl!";
       }
 
       const recipientSummary = beerAssignments.length > 0
@@ -499,7 +503,7 @@
         </p>
         <h3>Följande av jordens avskum måste du bjuda på öl:</h3>
         <ul>${recipientSummary}</ul>
-         <h3>Lämna över ölen! Du bestämmer själv om de får låna dina glas.:</h3>
+        <h3>Lämna över ölen! Du bestämmer själv om de får låna dina glas.:</h3>
         <p>Och du får dricka <strong>${correctAnswers} öl själv</strong>.</p>
         <button class="button" id="restartButton">Spela igen</button>
       `;
@@ -513,11 +517,13 @@
       lostBottles = 0;
       beerAssignments.length = 0;
       resultEl.hidden = true;
+      welcomeHeader.hidden = false;
       introEl.hidden = false;
       renderBottles();
     }
 
     document.getElementById("startButton").addEventListener("click", () => {
+      welcomeHeader.hidden = true;
       introEl.hidden = true;
       gameEl.hidden = false;
       renderBottles();
