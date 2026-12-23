@@ -226,12 +226,13 @@
     <p class="subtitle">Ölglasen är dina. Men vem får ölen?</p>
 
     <section class="intro" id="intro">
-      <h2>Byt dina kunskaper om öl - mot öl</h2>
+      <h2>Regler</h2>
       <ul>
-        <li>Du börjar med sex öl.</li>
-        <li>Varje rätt svar ger 1 öl till dig.</li>
-        <li>Varje fel svar gör att en öl måste bjudas bort till någon av jordens avskum.</li>
-        <li>När alla frågor är klara får du se vilka du får dricka själv och vilka du måste avvara.</li>
+         <li>Detta är ett quiz med sex st. frågor (ett sexpack).</li>
+        <li>Du börjar med sex stycken öl.</li>
+        <li>Varje rätt svar ger en öl till dig.</li>
+        <li>Varje fel svar gör att en öl måste bjudas bort till någon av annan, troligvis något av jordens avskum.</li>
+        <li>När alla frågor är klara får du se vilka du får dricka själv och vilka du måste avvara till någon ärkeskurk.</li>
       </ul>
       <button class="button" id="startButton">Starta quizet</button>
     </section>
@@ -270,7 +271,7 @@
           "2": "75 volymprocent"
         },
         correct: "2",
-        info: "Scottish Beithir Fire har en alkoholhalt på 75 volymprocent. 33 cl kostar ungefär £50."
+        info: "Scottish Beithir Fire har en alkoholhalt på 75 volymprocent. 33 cl kostar ungefär £50 och lär vara rätt äcklig."
       },
       {
         question: "Var ligger Sean’s Bar, världens äldsta pub?",
@@ -290,7 +291,7 @@
           "2": "Cirka 5 000 år"
         },
         correct: "2",
-        info: "Arkeologiska belägg för öltillverkning i forna Mesopotamien dateras till omkring 3 000 år före Jesu födelse."
+        info: "Arkeologiska belägg för öltillverkning i forna Mesopotamien dateras till omkring 3 000 år före Jesu födelse. Vissa påstår dock att människans relation till öl är längre än det till bröd, då vissa forskare menar att Natufian-folket fermenterade sädeslag redan för 13 000 år sedan! "
       },
       {
         question: "Vilket land dricker mest öl per person enligt uppgifterna i quizet?",
@@ -300,7 +301,7 @@
           "2": "Irland"
         },
         correct: "X",
-        info: "Tjeckien tar förstaplatsen, med över 140 liter öl per person och år. Flest barer per capita finns dock i Slovakien."
+        info: "Tjeckien tar förstaplatsen, med över 140 liter öl per person och år. Flest barer per capita finns dock i Slovakien, och flest fyllon per capita, beronede lite på hur man räknar, finns i Mongoliet."
       },
       {
         question: "Vilket bryggeri räknas som världens äldsta som fortfarande är i drift?",
@@ -310,7 +311,7 @@
           "2": "Heineken i Nederländerna"
         },
         correct: "1",
-        info: "Weihenstephan-bryggeriet i Bayern grundades år 1040 och räknas som världens äldsta bryggeri i fortsatt drift."
+        info: "Weihenstephan-bryggeriet i Freising, Bayern grundades år 1040 och räknas som världens äldsta bryggeri i fortsatt drift. När Gustaf II Adolfs fälttåg gick genom staden 1632 brände svenskana staden, mördade och våldtog invånarna men skonade brygereiet."
       },
       {
         question: "Ungefär när började humle användas i öl för smak och hållbarhet?",
@@ -320,17 +321,17 @@
           "2": "På 1400-talet"
         },
         correct: "X",
-        info: "Humle började användas omkring 800-talet. Den bidrar med beska, balanserar maltens sötma och hjälper till att bevara ölet."
+        info: "Humle började användas omkring 800-talet. Innan det, när romarna och de latintalande folken vad dominata i Europa, var det populärare att handla med, och även dricka, vin, som var lättare att konservera. Men på medeltiden började man i Centraleuropa tillföra humle i öl för att bevara det, vilket gjorde det mer poppis. Och godare."
       }
     ];
 
     const beerRecipients = [
-      "Macke J",
-      "Jon Moss",
-      "Stefan",
-      "Petter",
-      "E-flow",
-      "Tobias Karlsson Larsson Florell"
+      "Jan-Olof",
+      "Magnus",
+      "Janina",
+      "Niklas",
+      "Ida",
+      "Marlies"
     ];
 
     const beerAssignments = [];
@@ -450,7 +451,7 @@
       const heading = document.createElement("strong");
       heading.textContent = isCorrect
         ? "Rätt svar – du får 1 poäng och 1 öl!"
-        : `Fel svar – öl nummer ${beerAssignment.beerNumber} tillfaller ${beerAssignment.recipient}. Rätt svar är ${item.correct}.`;
+        : `Fel svar – öl nummer ${beerAssignment.beerNumber} tillfaller den förfrälige ${beerAssignment.recipient}. Rätt svar är ${item.correct}.`;
 
       const explanation = document.createElement("span");
       explanation.textContent = item.info;
