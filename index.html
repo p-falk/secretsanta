@@ -450,8 +450,8 @@
 
       const heading = document.createElement("strong");
       heading.textContent = isCorrect
-        ? "Rätt svar – du får 1 poäng och 1 öl!"
-        : `Fel svar – öl nummer ${beerAssignment.beerNumber} tillfaller den förfrälige ${beerAssignment.recipient}. Rätt svar är ${item.correct}.`;
+        ? "Rätt svar – Du får en öl!"
+        : `Fel svar – Öl nummer ${beerAssignment.beerNumber} tillfaller därmed den förfärlige ${beerAssignment.recipient}. Rätt svar är ${item.correct}.`;
 
       const explanation = document.createElement("span");
       explanation.textContent = item.info;
