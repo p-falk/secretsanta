@@ -309,7 +309,7 @@
         question: "Vilket bryggeri räknas som världens äldsta som fortfarande är i drift?",
         options: {
           "1": "Weihenstephan i Tyskland",
-          "X": "Schuschnigg  i Österrike",
+          "X": "Schuschnigg i Österrike",
           "2": "Mûlt de Berg i Belgien"
         },
         correct: "1",
@@ -383,8 +383,7 @@
         bottlesEl.appendChild(bottle);
       }
 
-      bottleLabel.textContent =
-        `Dina öl: ${lostBottles} av ${questions.length}`;
+      bottleLabel.textContent = `Dina öl: ${lostBottles} av ${questions.length}`;
     }
 
     function showQuestion() {
@@ -504,8 +503,13 @@
         <ul>${recipientSummary}</ul>
         <h3>Lämna över ölen! Du bestämmer själv om de får låna dina glas.</h3>
         <p>Och du får dricka <strong>${correctAnswers} öl själv</strong>.</p>
-        <a href="https://en.wikipedia.org/wiki/List_of_countries_by_beer_consumption_per_capita">  Vill du göra din egen frågesport? Här har du en lista med länder rankade efter ölkonsumtion per person. Fråga t.ex. vilka av två länder som kommer högst i listan.</a>
-```
+        <p>
+          <a href="https://en.wikipedia.org/wiki/List_of_countries_by_beer_consumption_per_capita"
+             target="_blank" rel="noopener noreferrer">
+            Vill du göra din egen frågesport? Här är en lista med länder rankade efter ölkonsumtion per person.
+          </a>
+        </p>
+        <button class="button" id="restartButton">Spela igen</button>
       `;
 
       document.getElementById("restartButton").addEventListener("click", restart);
