@@ -455,7 +455,7 @@
       const heading = document.createElement("strong");
       heading.textContent = isCorrect
         ? "Rätt svar – Du får en öl!"
-        : `Fel svar – Öl nummer ${beerAssignment.beerNumber} tillfaller därmed den förfärlige ${beerAssignment.recipient}. Rätt svar är ${item.correct}.`;
+        : `Fel svar – Öl nummer ${beerAssignment.beerNumber} tillfaller därmed ${beerAssignment.recipient}. Jävla skit! Rätt svar är ${item.correct}.`;
 
       const explanation = document.createElement("span");
       explanation.textContent = item.info;
@@ -505,7 +505,8 @@
         <ul>${recipientSummary}</ul>
         <h3>Lämna över ölen! Du bestämmer själv om de får låna dina glas.:</h3>
         <p>Och du får dricka <strong>${correctAnswers} öl själv</strong>.</p>
-        <button class="button" id="restartButton">Spela igen</button>
+        <a href="https://en.wikipedia.org/wiki/List_of_countries_by_beer_consumption_per_capita">  Vill du göra din egen frågesport? Här har du en lista med länder rankade efter ölkonsumtion per person. Fråga t.ex. vilka av två länder som kommer högst i listan.</a>
+```
       `;
 
       document.getElementById("restartButton").addEventListener("click", restart);
